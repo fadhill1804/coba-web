@@ -9,10 +9,683 @@
       content="Website resmi Pemerintah Desa Krambilsawit, Kecamatan Ngemplak, Boyolali"
     />
     <title>Desa Krambilsawit Boyolali</title>
-    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="src/style.css" />
   </head>
   <body>
-    <div id="app"></div>
-    <script src="/src/main.js" defer></script>
+    <header class="header">
+      <a href="index.html" class="brand">
+        <img src="images/Lokgo.png" alt="Desa Krambilsawit" />
+      </a>
+      <nav class="nav" id="nav">
+        <a href="index.html">Home</a>
+        <div class="navdrop">
+          <button id="about-toggle">About <span>⌄</span></button>
+          <div class="dropdown" id="dropdown">
+            <a href="#/tentang-desa">Tentang Desa</a>
+            <a href="#/our-team">Our Team</a>                             
+          </div>
+        </div>
+        <a href="#/potensi-desa-umkm">Potensi Desa</a>
+        <a href="artikel/index.html">Wisata Desa</a>
+      </nav>
+      <a
+        class="social"
+        aria-label="Instagram"
+        href="https://www.instagram.com/desapandeyan_"
+        title="Instagram"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect
+            x="3"
+            y="3"
+            width="18"
+            height="18"
+            rx="5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <circle
+            cx="12"
+            cy="12"
+            r="4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <circle cx="18" cy="6" r="1.25" fill="currentColor" /></svg
+      ></a>
+      <button
+        class="hamb"
+        id="hamb"
+        aria-label="Buka menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+    </header>
+    <main>
+      <section class="page-view active" data-page="home">
+        <section class="hero">
+          <video
+            class="hero-video"
+            src="videos/1208.mp4"
+            poster="images/DJI_20250820064528_0164_D-1.png"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-hidden="true"
+          ></video>
+          <div class="hero-text">
+            <span>Selamat Datang di</span>
+            <h1>Desa <em>Krambilsawit</em></h1>
+            <p>
+              Kalurahan Krambilsawit memiliki karakteristik wilayah berupa
+              kawasan perbukitan dan dataran tinggi dengan kondisi lingkungan
+              yang relatif kering. Pola penggunaan tanah sebagian besar
+              dimanfaatkan untuk lahan pertanian dan perkebunan, sedangkan
+              sebagian lainnya digunakan untuk permukiman, bangunan, serta
+              fasilitas umum masyarakat. Kondisi geografis wilayah yang berada
+              di kawasan selatan Kabupaten Gunungkidul juga menjadikan
+              Krambilsawit memiliki potensi alam dan sumber daya pertanian yang
+              cukup beragam.
+            </p>
+            <div class="actions">
+              <a class="pill" href="#bagian1">Pelajari Lebih Lanjut <b>➜</b></a>
+              <a class="pill" href="#/tentang-desa">Profil Desa <b>➜</b></a>
+            </div>
+          </div>
+          <a href="#bagian1" class="scrollhint" aria-label="Gulir ke bawah">
+            <b aria-hidden="true">↓</b>
+          </a>
+        </section>
+        <section class="geo wrap" id="bagian1">
+          <div class="geo-photo">
+            <img
+              src="images/geografis.jpg"
+              alt="Pemandangan Desa Krambilsawit"
+            />
+            <div class="photo-label">
+              KRAMBILSAWIT<br />
+              <small>Harmoni Perbukitan, Pertanian, dan Pesisir Pantai</small>
+            </div>
+          </div>
+          <div class="geo-copy">
+            <span class="eyebrow">TENTANG DESA</span>
+            <h2>
+              Kondisi<br />
+              <i>Geografis</i>
+            </h2>
+            <h3>Harmoni Perbukitan, Pertanian, dan Pesisir Pantai</h3>
+            <p>
+              Kalurahan Krambilsawit memiliki karakteristik wilayah berupa
+              kawasan perbukitan dengan kondisi lingkungan yang cenderung
+              kering. Pola penggunaan tanah sebagian besar dimanfaatkan untuk
+              lahan pertanian dan perkebunan, sedangkan sebagian lainnya berupa
+              tanah kering yang digunakan untuk permukiman, bangunan, serta
+              fasilitas umum lainnya. Selain itu, Kalurahan Krambilsawit juga
+              memiliki wilayah pesisir dengan potensi wisata pantai yang menjadi
+              salah satu kekayaan alamnya. Perpaduan antara kawasan perbukitan,
+              lahan pertanian, permukiman, dan pantai menjadikan Krambilsawit
+              memiliki kondisi geografis serta potensi alam yang beragam.
+            </p>
+            <a class="textlink" href="#/tentang-desa"
+              >Kenali Desa Krambilsawit 
+            </a>
+          </div>
+        </section>
+        <section class="location">
+          <div class="wrap loc-grid">
+            <div>
+              <span class="eyebrow">YOGYAKARTA, JAWA TENGAH</span>
+              <h2>
+                Letak<br />
+                <i>Geografis</i>
+              </h2>
+              <p>
+                Kalurahan Krambilsawit terletak di wilayah Kapanewon Saptosari,
+                Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta. Lokasinya
+                berada di kawasan selatan Gunungkidul yang memiliki akses menuju
+                berbagai wilayah pesisir dan objek wisata pantai. Kondisi
+                wilayah yang dilalui jalur penghubung antarkalurahan serta
+                kedekatannya dengan kawasan wisata menjadikan Krambilsawit
+                memiliki potensi dalam pengembangan sektor pariwisata,
+                pertanian, dan perekonomian masyarakat.
+              </p>
+              <a
+                class="textlink"
+                href="https://maps.google.com/?q=Krambilsawit,+saptosari,+gunungkidul"
+                >Krambilsawit, Saptosari, Gunungkidul
+              
+              </a>
+            </div>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31600.974677800685!2d110.4622274497555!3d-8.089055984111324!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7bafaf800321f1%3A0x5c9d6a1d01d3cd!2sKrambil%20Sawit%2C%20Saptosari%2C%20Gunungkidul%20Regency%2C%20Special%20Region%20of%20Yogyakarta!5e0!3m2!1sen!2sid!4v1796565674052!5m2!1sen!2sid"
+              width="600"
+              height="450"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </div>
+        </section>
+        <section class="stats wrap" id="profildesa">
+          <span class="eyebrow">DATA DESA</span>
+          <h2>Statistik Warga <i>Krambilsawit</i></h2>
+          <div class="stat-grid">
+            <div class="stat mainstat">
+              <span>Jumlah Penduduk</span>
+              <small>Berdasarkan data bps tahun 2024</small>
+              <strong>6.567</strong>
+              <label>JIWA</label>
+            </div>
+            <div class="stat">
+              <span>Laki-Laki</span>
+              <strong>3.301</strong>
+              <label>JIWA</label>
+            </div>
+            <div class="stat">
+              <span>Perempuan</span>
+              <strong>3.266</strong>
+              <label>JIWA</label>
+            </div>
+          </div>
+        </section>
+        <section class="team-teaser">
+          <div class="wrap teaser-grid">
+            <div>
+              <span class="eyebrow">MENGABDI UNTUK WARGA</span>
+              <h2>
+                Aparatur<br />
+                <i>Pemerintahan Desa</i>
+              </h2>
+              <p>
+                Semangat gotong royong dan komitmen tinggi senantiasa ditanamkan
+                agar setiap kebutuhan warga dapat terpenuhi, serta keamanan,
+                ketertiban, dan kesejahteraan desa tetap terjaga. Pengabdian ini
+                dilakukan demi kemajuan Krambilsawit.
+              </p>
+              <a class="button dark" href="#/our-team"
+                >Lihat Selengkapnya 
+              </a>
+            </div>
+            <div class="team-feature">
+              <img src="images/10.png" alt="Aparatur Desa" />
+              <div>
+                <b>Dwi Purboyono, S.H.</b>
+                <span>Kepala Desa Krambilsawit</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="service">
+          <div class="wrap service-grid">
+            <div>
+              <span class="eyebrow">LAYANAN MASYARAKAT</span>
+              <h2>
+                KINERJA untuk warga<br />
+                <i>KINERJA untuk Kemajuan!</i>
+              </h2>
+              <p>
+                Setiap warga berhak mendapatkan informasi yang jelas dan
+                menyampaikan aspirasi atau keluhan. Kami menyediakan saluran
+                pengaduan untuk memastikan suara masyarakat didengar dan
+                ditindaklanjuti.
+              </p>
+              <a class="button light" href="https://wa.me/"
+                >Sampaikan Aspirasi 
+              </a>
+            </div>
+            <div class="carousel">
+              <img
+                data-carousel-slide
+                src="images/alurpengaduan.png"
+                alt="Layanan masyarakat"
+              />
+          
+            </div>
+          </div>
+        </section>
+        <section class="articles wrap">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">JELAJAHI LOKAL</span>
+              <h2>Wisata <i>Desa</i></h2>
+            </div>
+            <a class="textlink" href="artikel/index.html">Lihat Semua Wisata</a>
+          </div>
+          <div class="article-grid">
+            <article class="article-card">
+              <a class="cardimage" href="index.html#/potensi-desa-umkm#wisata-cfd"><img src="images/5.png" alt="Jalan desa di tengah persawahan" /><span>01</span></a>
+              <div class="cardbody"><small>RUANG PUBLIK · SETIAP MINGGU</small><h3><a href="index.html#/potensi-desa-umkm#wisata-cfd">Car Free Day Krambilsawit</a></h3><p>Jalan di tengah persawahan menjadi ruang untuk berjalan kaki, bersepeda, dan menikmati suasana pagi desa.</p><a class="textlink" href="index.html#/potensi-desa-umkm#wisata-cfd">Jelajahi <span class="arrow">↗</span></a></div>
+            </article>
+            <article class="article-card">
+              <a class="cardimage" href="index.html#/tentang-desa"><img src="images/geografis.jpg" alt="Kawasan alam dan pertanian Krambilsawit" /><span>02</span></a>
+              <div class="cardbody"><small>ALAM &amp; PERTANIAN</small><h3><a href="index.html#/tentang-desa">Lanskap Alam Krambilsawit</a></h3><p>Kenali suasana wilayah Krambilsawit, hamparan pertanian, serta kehidupan masyarakat di lingkungan perbukitan.</p><a class="textlink" href="index.html#/tentang-desa">Jelajahi <span class="arrow">↗</span></a></div>
+            </article>
+            <article class="article-card">
+              <a class="cardimage" href="artikel/osman-archery-melestarikan-panahan-tradisional-di-desa-pandeyan/index.html"><img src="images/FSS01855.png" alt="Kegiatan panahan tradisional" /><span>03</span></a>
+              <div class="cardbody"><small>BUDAYA &amp; PENGALAMAN LOKAL</small><h3><a href="artikel/osman-archery-melestarikan-panahan-tradisional-di-desa-pandeyan/index.html">Panahan Tradisional</a></h3><p>Berkenalan dengan keterampilan panahan lokal yang dirawat sebagai bagian dari kreativitas dan tradisi desa.</p><a class="textlink" href="artikel/osman-archery-melestarikan-panahan-tradisional-di-desa-pandeyan/index.html">Jelajahi <span class="arrow">↗</span></a></div>
+            </article>
+          </div>
+        </section>
+        <section class="potential-home">
+          <div class="wrap potential-grid">
+            <div>
+              <span class="eyebrow">POTENSI DESA</span>
+              <h2>
+                Kekuatan Kreatifitas<br />
+                <i>dan Inovasi Lokal</i>
+              </h2>
+              <p>
+                Desa Krambilsawit menyimpan beragam potensi yang menjadi sumber
+                kekuatan dan kebanggaan masyarakat. Dari produk-produk kreatif
+                UMKM, hasil pertanian, hingga acara dan tradisi yang diwariskan
+                turun-temurun, semuanya menjadi cerminan semangat berkarya dan
+                gotong royong warga. Potensi ini terus dikembangkan untuk
+                meningkatkan kesejahteraan, memperkenalkan Krambilsawit ke dunia
+                luar, dan menjaga warisan budaya tetap hidup.
+              </p>
+              <a class="button dark" href="#/potensi-desa-umkm"
+                >Lihat Selengkapnya 
+              </a>
+            </div>
+            <div class="potential-photo">
+              <img
+                src="images/Screenshot-2025-08-21-165342.png"
+                alt="Potensi Desa"
+              />
+              <img src="images/10.png" alt="Kegiatan warga" />
+            </div>
+          </div>
+        </section>
+      </section>
+      <section class="page-view" data-page="tentang-desa">
+        <section class="pageintro">
+          <span>DESA KRAMBILSAWIT · BOYOLALI</span>
+          <h1>Tentang Kami</h1>
+          <p>
+            Kenali lebih dekat siapa kami, nilai-nilai yang kami jaga, dan
+            semangat gotong royong yang menjadi nafas kehidupan desa ini.
+          </p>
+        </section>
+        <section class="about-content wrap">
+          <div class="vision">
+            <span class="eyebrow">ARAH PEMBANGUNAN</span>
+            <h2>Visi <i>& Misi</i></h2>
+            <div class="visionbox">
+              <small>VISI DESA KRAMBILSAWIT</small>
+              <h3>“Terwujudnya Masyarakat Sejahtera, Mandiri, dan Nyaman”</h3>
+            </div>
+            <div class="mission">
+              <h3>Misi</h3>
+              <ol>
+                <li>
+                  Menyelenggarakan pemerintahan yang Transparan, Akuntabilitas,
+                  Partisipatif dan Responsif
+                </li>
+                <li>
+                  Membangun pertanian lahan kering dan pemanfaatan lahan tidur
+                </li>
+                <li>Meningkatkan dan memberdayakan para wanita dan pemuda</li>
+                <li>Meningkatkan Komunitas dan Kualitas Home Industri</li>
+                <li>Membangun sarana dan prasarana perdagangan</li>
+                <li>Mendirikan Badan Usaha Milik Desa (BUMDes)</li>
+              </ol>
+            </div>
+          </div>
+          <div class="about-geography">
+            <img
+              src="images/Screenshot-2025-07-23-002957.png"
+              alt="Wilayah Desa Krambilsawit"
+            />
+            <span class="eyebrow">KECAMATAN NGEMPLAK</span>
+            <h2>Kondisi <i>Geografis</i></h2>
+            <p>
+              Desa Krambilsawit terletak pada posisi pengembangan perkotaan dan
+              lalu lintas Jama’ah Haji ke Asrama Haji Donohudan. Jalan Tol
+              Solo-Kertosono dan Kereta api Bandara Adi Soemarmo–Stasiun Solo
+              Balapan melintasi Desa Krambilsawit.
+            </p>
+          </div>
+        </section>
+        <section class="strategy">
+          <div class="wrap">
+            <span class="eyebrow"
+              >RENCANA PEMBANGUNAN JANGKA MENENGAH DESA</span
+            >
+            <h2>Strategi dan Arah <i>Kebijakan Desa</i></h2>
+            <div class="strategy-grid">
+              <ol>
+                <li>
+                  Melanjutkan berbagai program yang belum dicapai oleh Desa
+                  sebelumnya.
+                </li>
+                <li>
+                  Pengembangan sarana dan prasarana pendidikan dasar baik formal
+                  maupun informal.
+                </li>
+                <li>
+                  Penataan, pembangunan, rehabilitasi dan pemeliharaan sarana
+                  infrastruktur ekonomi, terutama jalan desa dan jaringan
+                  irigasi desa.
+                </li>
+                <li>
+                  Pengembangan dan peningkatan di bidang pelayanan kesehatan
+                  masyarakat.
+                </li>
+                <li>
+                  Pemeliharaan, revitalisasi serta pelestarian adat dan budaya
+                  desa.
+                </li>
+                <li>
+                  Mengupayakan berbagai hal yang dapat membangkitkan ekonomi dan
+                  daya beli masyarakat.
+                </li>
+                <li>
+                  Meningkatkan serta mewujudkan keamanan dan ketenteraman di
+                  lingkungan Desa Krambilsawit.
+                </li>
+              </ol>
+              <div>
+                <p>Arah kebijakan belanja desa sesuai RKPDes:</p>
+                <ul>
+                  <li>Efisiensi anggaran pada belanja langsung.</li>
+                  <li>
+                    Memperbesar alokasi belanja langsung dan bantuan sosial.
+                  </li>
+                  <li>
+                    Mencari peluang pendanaan dari berbagai sumber Pemerintah
+                    Provinsi dan Pemerintah Daerah.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <h2 class="prior-title">Prioritas <i>Desa</i></h2>
+            <div class="prior-grid">
+              <div class="prior">
+                <b>01</b>
+                <h3>Membuat Skala Prioritas</h3>
+                <p>
+                  Merangking usulan pembangunan berdasarkan manfaat yang paling
+                  mendesak dan dibutuhkan masyarakat.
+                </p>
+              </div>
+              <div class="prior">
+                <b>02</b>
+                <h3>Menyusun Alternatif</h3>
+                <p>
+                  Menyusun tindakan yang layak didanai dengan memperhatikan akar
+                  masalah dan potensi Desa.
+                </p>
+              </div>
+              <div class="prior">
+                <b>03</b>
+                <h3>Menetapkan Pilihan</h3>
+                <p>
+                  Memilih usulan program pembangunan prioritas dan menentukan
+                  pelaksanaan berikutnya.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section class="page-view" data-page="our-team">
+        <section class="pageintro">
+          <span>STRUKTUR PEMERINTAHAN DESA</span>
+          <h1>Our Team</h1>
+          <p>
+            Dari pengelolaan administrasi hingga pelayanan di setiap dusun,
+            seluruh perangkat desa bekerja bersama untuk mendengar kebutuhan
+            warga dan menjaga pelayanan tetap dekat.
+          </p>
+        </section>
+        <section
+          class="org-section wrap"
+          aria-label="Bagan struktur kepengurusan Desa Krambilsawit"
+        >
+          <div class="org-title">
+            <span class="eyebrow">HUBUNGAN KERJA PERANGKAT DESA</span>
+            <h2>Bagan Kepengurusan</h2>
+            <p>
+              Susunan pimpinan, sekretariat, unsur pelaksana, dan wilayah dusun.
+            </p>
+          </div>
+          <div class="team-chart">
+            <article class="team-leader">
+              <img src="images/10.png" alt="Dwi Purboyono, S.H., Kepala Desa Krambilsawit" />
+              <div class="team-leader-info">
+                <span class="team-level">PIMPINAN DESA</span>
+                <small>KEPALA DESA</small>
+                <h3>Dwi Purboyono, S.H.</h3>
+              </div>
+            </article>
+            <div class="team-connector" aria-hidden="true"><span></span></div>
+            <div class="team-row team-members">
+              <article class="team-card">
+                <img class="team-avatar-photo" src="images/Screenshot-2025-08-21-165342.png" alt="Foto Novi Astuti" />
+                <div class="team-card-info"><h3>Novi Astuti</h3><small>SEKRETARIS DESA</small><span class="team-card-rule" aria-hidden="true"></span></div>
+              </article>
+              <article class="team-card">
+                <img class="team-avatar-photo" src="images/FSS01836.png" alt="Foto Fitri Nurcahyani" />
+                <div class="team-card-info"><h3>Fitri Nurcahyani</h3><small>STAF ADMINISTRASI</small><span class="team-card-rule" aria-hidden="true"></span></div>
+              </article>
+              <article class="team-card">
+                <img class="team-avatar-photo" src="images/FSS01846.png" alt="Foto Fitriatsani Nur S." />
+                <div class="team-card-info"><h3>Fitriatsani Nur S.</h3><small>STAF ADMINISTRASI</small><span class="team-card-rule" aria-hidden="true"></span></div>
+              </article>
+              <article class="team-card">
+                <img class="team-avatar-photo" src="images/FSS01836.png" alt="Foto Lilia Nur Hidayah, S.Sos." />
+                <div class="team-card-info"><h3>Lilia Nur Hidayah, S.Sos.</h3><small>KAUR UMUM &amp; PERENCANAAN</small><span class="team-card-rule" aria-hidden="true"></span></div>
+              </article>
+              <article class="team-card">
+                <img class="team-avatar-photo" src="images/FSS01846.png" alt="Foto Prahita M. S." />
+                <div class="team-card-info"><h3>Prahita M. S.</h3><small>KAUR KEUANGAN</small><span class="team-card-rule" aria-hidden="true"></span></div>
+              </article>
+              <article class="team-card">
+                <img class="team-avatar-photo" src="images/FSS01855.png" alt="Foto Subandi" />
+                <div class="team-card-info"><h3>Subandi</h3><small>KASI PEMERINTAHAN</small><span class="team-card-rule" aria-hidden="true"></span></div>
+              </article>
+              <article class="team-card">
+                <img class="team-avatar-photo" src="images/Screenshot-2025-08-21-165342.png" alt="Foto Agung Widodo" />
+                <div class="team-card-info"><h3>Agung Widodo</h3><small>KEPALA DUSUN I</small><span class="team-card-rule" aria-hidden="true"></span></div>
+              </article>
+              <article class="team-card">
+                <img class="team-avatar-photo" src="images/FSS01836.png" alt="Foto Hananti, S.Kom." />
+                <div class="team-card-info"><h3>Hananti, S.Kom.</h3><small>KEPALA DUSUN III</small><span class="team-card-rule" aria-hidden="true"></span></div>
+              </article>
+              <article class="team-card">
+                <img class="team-avatar-photo" src="images/FSS01846.png" alt="Foto Widodo Sujati" />
+                <div class="team-card-info"><h3>Widodo Sujati</h3><small>KEPALA DUSUN IV</small><span class="team-card-rule" aria-hidden="true"></span></div>
+              </article>
+            </div>
+          </div>
+          <p class="org-note">Bagan menampilkan 10 perangkat desa, dengan sembilan pengurus dalam susunan 3 × 3.</p>
+        </section>
+      </section>
+      <section class="page-view" data-page="potensi-desa-umkm">
+        <section class="pageintro">
+          <span>DESA KRAMBILSAWIT · BOYOLALI</span>
+          <h1>Potensi Desa & UMKM</h1>
+          <p>
+            Kami percaya, potensi desa bukan hanya untuk dilihat, tetapi juga
+            untuk dikembangkan dan diwariskan kepada generasi mendatang.
+          </p>
+        </section>
+        <section class="gallery wrap">
+          <div class="gallery-grid">
+            <img
+              class="g0"
+              src="images/Screenshot-2025-08-21-165342.png"
+              alt="Potensi Desa Krambilsawit"
+            />
+            <img
+              class="g1"
+              src="images/10.png"
+              alt="Potensi Desa Krambilsawit"
+            />
+            <img
+              class="g2"
+              src="images/FSS01836.png"
+              alt="Potensi Desa Krambilsawit"
+            />
+            <img
+              class="g3"
+              src="images/FSS01855.png"
+              alt="Potensi Desa Krambilsawit"
+            />
+            <img
+              class="g4"
+              src="images/FSS01846.png"
+              alt="Potensi Desa Krambilsawit"
+            />
+            <img
+              class="g5"
+              src="images/5.png"
+              alt="Potensi Desa Krambilsawit"
+            />
+            <img
+              class="g6"
+              src="images/Screenshot-2025-07-23-002957.png"
+              alt="Potensi Desa Krambilsawit"
+            />
+            <img
+              class="g7"
+              src="images/3.png"
+              alt="Potensi Desa Krambilsawit"
+            />
+            <img
+              class="g8"
+              src="images/2.png"
+              alt="Potensi Desa Krambilsawit"
+            />
+            <img
+              class="g9"
+              src="images/4.png"
+              alt="Potensi Desa Krambilsawit"
+            />
+            <img
+              class="g10"
+              src="images/Untitled-design-12.png"
+              alt="Potensi Desa Krambilsawit"
+            />
+          </div>
+        </section>
+        <section class="business wrap">
+          <div class="business-row">
+            <div class="business-images">
+              <img src="images/10.png" alt="Laksman Horsepark" />
+              <img
+                src="images/Screenshot-2025-08-21-165342.png"
+                alt="Laksman Horsepark"
+              />
+              <img src="images/5.png" alt="Laksman Horsepark" />
+            </div>
+            <div>
+              <span class="eyebrow">POTENSI LOKAL</span>
+              <h2>Laksman Horsepark</h2>
+              <p>
+                Awalnya, Laksman Stable hanya memiliki dua ekor kuda. Namun,
+                karena banyaknya minat masyarakat yang ingin belajar atau
+                berinteraksi dengan kuda, tempat ini berkembang menjadi stable
+                profesional. Filosofinya adalah “berkuda dengan hati”: hubungan
+                manusia dan kuda dibangun melalui kepercayaan dan koneksi
+                emosional.
+              </p>
+            </div>
+          </div>
+          <div class="business-row">
+            <div class="business-images">
+              <img src="images/FSS01836.png" alt="Peternakan Kandang Kambing" />
+              <img src="images/FSS01846.png" alt="Peternakan Kandang Kambing" />
+              <img src="images/FSS01855.png" alt="Peternakan Kandang Kambing" />
+            </div>
+            <div>
+              <span class="eyebrow">POTENSI LOKAL</span>
+              <h2>Peternakan Kandang Kambing</h2>
+              <p>
+                Mas Ade merupakan pemilik usaha Peternakan Kandang Kambing,
+                salah satu UMKM daerah di bidang peternakan dan pengolahan hasil
+                ternak. Selain penjualan kambing, usaha ini mengembangkan produk
+                susu kambing segar.
+              </p>
+            </div>
+          </div>
+          <div class="business-row">
+            <div class="business-images">
+              <img src="images/FSS01855.png" alt="Krambilsawit Archery" />
+              <img src="images/FSS01836.png" alt="Krambilsawit Archery" />
+              <img
+                src="images/Screenshot-2025-08-21-165342.png"
+                alt="Krambilsawit Archery"
+              />
+            </div>
+            <div>
+              <span class="eyebrow">POTENSI LOKAL</span>
+              <h2>Krambilsawit Archery</h2>
+              <p>
+                Osman Archery memperlihatkan bahwa keterampilan membuat
+                perlengkapan panahan masih melekat dalam kehidupan masyarakat.
+                Karya Bapak Ugik menjadi contoh tradisi berjalan seiring inovasi
+                tanpa kehilangan jati diri.
+              </p>
+            </div>
+          </div>
+          <div class="business-row">
+            <div class="business-images">
+              <img src="images/3.png" alt="Pabrik Tahu Bu Tutik" />
+              <img src="images/2.png" alt="Pabrik Tahu Bu Tutik" />
+              <img src="images/4.png" alt="Pabrik Tahu Bu Tutik" />
+            </div>
+            <div>
+              <span class="eyebrow">POTENSI LOKAL</span>
+              <h2>Pabrik Tahu Bu Tutik</h2>
+              <p>
+                Bu Tutik telah menekuni usaha ini sejak tahun 1992. Dari kedelai
+                pilihan hingga tahu hangat yang siap disantap, semua lahir dari
+                tangan terampil dan semangat menjaga pangan lokal.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="cfd" id="wisata-cfd">
+          <div class="wrap">
+            <span class="eyebrow">RUANG PUBLIK & GAYA HIDUP</span>
+            <h2>Car Free <i>Day</i></h2>
+            <p>
+              Ide CFD di Desa Krambilsawit lahir dari keinginan menciptakan
+              ruang publik yang aman dan nyaman sekaligus mempromosikan gaya
+              hidup sehat. Setiap Minggu pagi, jalan utama di tengah persawahan
+              menjadi area pejalan kaki dan pesepeda.
+            </p>
+            <img src="images/5.png" alt="Sawah Desa Krambilsawit" />
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer>
+      <div class="foot">
+        <div>
+          <h2>Krambilsawit Kreatif<br />Inovatif</h2>
+          <p>Website Resmi Pemerintah Desa Krambilsawit</p>
+        </div>
+        <div class="foot-socials" aria-label="Media sosial">
+          <a class="footer-icon" href="https://www.instagram.com/desapandeyan_/" aria-label="Instagram Desa Krambilsawit" title="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6" r="1.2" fill="currentColor"/></svg>
+          </a>
+          <a class="footer-icon" href="https://www.facebook.com/search/top?q=Desa%20Krambilsawit" aria-label="Cari Desa Krambilsawit di Facebook" title="Facebook" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8z"/></svg>
+          </a>
+          <a class="footer-icon" href="https://wa.me/?text=Halo%20Desa%20Krambilsawit" aria-label="Bagikan pesan ke WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4A8.2 8.2 0 1 1 20.2 11.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.8c.2-.4.4-.4.7-.4h.5c.2 0 .3.1.4.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .3-.2 1.1-.7 1.4-.5.4-1.1.6-1.8.4-1.1-.2-2.4-.9-3.7-2-1.1-1-2-2.2-2.3-3.3-.3-.9 0-1.8.6-2.6Z" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="copyright">POWERED BY KKN 2 UDB 2026</div>
+    </footer>
+    <script src="src/effects.js" defer></script>
   </body>
 </html>

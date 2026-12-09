@@ -4,15 +4,65 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#173b2c" />
-    <meta
-      name="description"
-      content="Website resmi Pemerintah Desa Krambilsawit, Kecamatan Ngemplak, Boyolali"
-    />
-    <title>Desa Krambilsawit Boyolali</title>
-    <link rel="stylesheet" href="/src/style.css" />
+    <meta name="description" content="Wisata alam, ruang publik, dan pengalaman lokal di Desa Krambilsawit." />
+    <title>Wisata Desa - Krambilsawit</title>
+    <link rel="stylesheet" href="../src/style.css" />
   </head>
   <body>
-    <div id="app"></div>
-    <script src="/src/main.js" defer></script>
+    <header class="header">
+      <a href="../index.html" class="brand"><img src="../images/Lokgo.png" alt="Desa Krambilsawit" /></a>
+      <nav class="nav" id="nav">
+        <a href="../index.html">Home</a>
+        <div class="navdrop">
+          <button id="about-toggle">About <span>⌄</span></button>
+          <div class="dropdown" id="dropdown">
+            <a href="../index.html#/tentang-desa">Tentang Desa</a>
+            <a href="../index.html#/our-team">Our Team</a>
+          </div>
+        </div>
+        <a href="../index.html#/potensi-desa-umkm">Potensi Desa</a>
+        <a href="index.html" aria-current="page">Wisata Desa</a>
+      </nav>
+      <a class="social" aria-label="Instagram" href="https://www.instagram.com/desapandeyan_" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="1.25" fill="currentColor"/></svg></a>
+      <button class="hamb" id="hamb" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </header>
+    <main>
+      <section class="pageintro">
+        <span>ALAM · RUANG PUBLIK · BUDAYA</span>
+        <h1>Wisata Desa</h1>
+        <p>Temukan suasana alam, kegiatan warga, dan pengalaman lokal yang bisa dinikmati di Desa Krambilsawit.</p>
+      </section>
+      <section class="articles wrap" id="wisata">
+        <div class="section-head">
+          <div><span class="eyebrow">JELAJAHI KRAMBILSAWIT</span><h2>Tempat dan <i>Pengalaman</i></h2></div>
+        </div>
+        <div class="article-grid">
+          <article class="article-card">
+            <a class="cardimage" href="../index.html#/potensi-desa-umkm#wisata-cfd"><img src="../images/5.png" alt="Jalan desa dan persawahan saat Car Free Day" /><span>01</span></a>
+            <div class="cardbody"><small>RUANG PUBLIK · SETIAP MINGGU</small><h3><a href="../index.html#/potensi-desa-umkm#wisata-cfd">Car Free Day Krambilsawit</a></h3><p>Jalan di tengah persawahan menjadi ruang untuk berjalan kaki, bersepeda, dan menikmati suasana pagi desa.</p><a class="textlink" href="../index.html#/potensi-desa-umkm#wisata-cfd">Lihat lokasi <span class="arrow">↗</span></a></div>
+          </article>
+          <article class="article-card">
+            <a class="cardimage" href="../index.html#/tentang-desa"><img src="../images/geografis.jpg" alt="Kawasan alam dan pertanian Krambilsawit" /><span>02</span></a>
+            <div class="cardbody"><small>ALAM &amp; PERTANIAN</small><h3><a href="../index.html#/tentang-desa">Lanskap Alam Krambilsawit</a></h3><p>Kenali suasana wilayah Krambilsawit, hamparan pertanian, serta kehidupan masyarakat di lingkungan perbukitan.</p><a class="textlink" href="../index.html#/tentang-desa">Jelajahi desa <span class="arrow">↗</span></a></div>
+          </article>
+          <article class="article-card">
+            <a class="cardimage" href="osman-archery-melestarikan-panahan-tradisional-di-desa-pandeyan/index.html"><img src="../images/FSS01855.png" alt="Kegiatan panahan tradisional" /><span>03</span></a>
+            <div class="cardbody"><small>BUDAYA &amp; PENGALAMAN LOKAL</small><h3><a href="osman-archery-melestarikan-panahan-tradisional-di-desa-pandeyan/index.html">Panahan Tradisional</a></h3><p>Berkenalan dengan keterampilan panahan lokal yang dirawat sebagai bagian dari kreativitas dan tradisi desa.</p><a class="textlink" href="osman-archery-melestarikan-panahan-tradisional-di-desa-pandeyan/index.html">Baca cerita <span class="arrow">↗</span></a></div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="foot">
+        <div><h2>Krambilsawit Kreatif<br />Inovatif</h2><p>Website Resmi Pemerintah Desa Krambilsawit</p></div>
+        <div class="foot-socials" aria-label="Media sosial">
+          <a class="footer-icon" href="https://www.instagram.com/desapandeyan_/" aria-label="Instagram Desa Krambilsawit" title="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6" r="1.2" fill="currentColor"/></svg></a>
+          <a class="footer-icon" href="https://www.facebook.com/search/top?q=Desa%20Krambilsawit" aria-label="Cari Desa Krambilsawit di Facebook" title="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8z"/></svg></a>
+          <a class="footer-icon" href="https://wa.me/?text=Halo%20Desa%20Krambilsawit" aria-label="Bagikan pesan ke WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L4 20l1.1-4A8.2 8.2 0 1 1 20.2 11.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 7.8c.2-.4.4-.4.7-.4h.5c.2 0 .3.1.4.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .3-.2 1.1-.7 1.4-.5.4-1.1.6-1.8.4-1.1-.2-2.4-.9-3.7-2-1.1-1-2-2.2-2.3-3.3-.3-.9 0-1.8.6-2.6Z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div class="copyright">WISATA DESA KRAMBILSAWIT</div>
+    </footer>
+    <script src="../src/effects.js" defer></script>
   </body>
 </html>
