@@ -11,6 +11,7 @@
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 body {
   margin: 0;
@@ -213,27 +214,74 @@ button {
 .scrollhint {
   z-index: 30;
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 28px;
+  bottom: 28px;
   display: grid;
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
   place-items: center;
-  border: 1px solid #ffffffa8;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 50%;
-  background: #183426d9;
-  box-shadow: 0 8px 24px #0003;
+  background: rgba(24, 52, 38, 0.36);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
   color: white;
-  transition: background 180ms ease, transform 180ms ease;
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+.scrollhint::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  transition: transform 260ms ease, border-color 260ms ease;
 }
 .scrollhint:hover {
-  background: #244632;
-  transform: translateY(-3px);
+  background: rgba(36, 70, 50, 0.72);
+  border-color: rgba(209, 217, 140, 0.75);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
 }
-.scrollhint b {
-  color: inherit;
-  font-size: 24px;
-  line-height: 1;
+.scrollhint:hover::after {
+  transform: scale(1.08);
+  border-color: rgba(209, 217, 140, 0.4);
+}
+.scrollhint svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: scrollFloat 2.2s ease-in-out infinite;
+}
+.scrollhint.is-up {
+  background: rgba(24, 52, 38, 0.68);
+}
+.scrollhint.is-up svg {
+  animation: none;
+  transform: rotate(180deg);
+}
+@keyframes scrollFloat {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scrollhint svg {
+    animation: none;
+  }
 }
 .eyebrow {
   font-size: 10px;
@@ -869,6 +917,32 @@ button {
   font:
     500 32px "Playfair Display",
     serif;
+  margin-top: 38px;
+  margin-bottom: 14px;
+}
+.article-layout main ul {
+  color: #585b54;
+  font:
+    16px/1.85 "DM Sans",
+    sans-serif;
+  padding-left: 22px;
+  margin: 18px 0 26px;
+}
+.article-layout main li {
+  margin-bottom: 8px;
+}
+.article-figure {
+  margin: 30px 0;
+}
+.article-figure img {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+}
+.article-figure figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
 }
 .byline {
   border-bottom: 1px solid #deded5;
@@ -1031,9 +1105,14 @@ footer {
     line-height: 1.8;
   }
   .scrollhint {
-    right: 20px;
-    bottom: 20px;
-    font-size: 9px;
+    right: 18px;
+    bottom: 18px;
+    width: 44px;
+    height: 44px;
+  }
+  .scrollhint svg {
+    width: 18px;
+    height: 18px;
   }
   .geo,
   .loc-grid,
@@ -1601,23 +1680,57 @@ footer {
 .header {
   height: 84px;
   padding: 0 max(calc((100% - 1240px) / 2), 36px);
+  position: fixed;
+  z-index: 40;
+  left: 0;
+  right: 0;
+  top: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background: transparent;
   border-bottom: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
 }
 
 /* LOGO KIRI */
 .brand {
-  width: 72px;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
   flex-shrink: 0;
   position: relative;
   z-index: 5;
+  color: white;
 }
 
 .brand img {
-  height: 68px;
+  width: auto;
+  height: 46px;
   object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.brand-text small {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.brand-text strong {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 /* NAVBAR KANAN */
@@ -1630,16 +1743,16 @@ footer {
 
   padding: 10px 13px;
 
-  background: rgba(255, 255, 255, 0.13);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
 
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 50px;
 
   box-shadow:
-    0 8px 30px rgba(0, 0, 0, 0.12),
-    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    0 4px 20px rgba(0, 0, 0, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.18);
 
   font-size: 13px;
   letter-spacing: 0.01em;
@@ -1656,7 +1769,7 @@ footer {
 
 .nav > a:hover,
 .navdrop > button:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.14);
   opacity: 1;
 }
 
@@ -1678,11 +1791,11 @@ footer {
   margin-top: 12px;
   padding: 9px;
 
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 16px;
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
 
@@ -1724,11 +1837,20 @@ footer {
   }
 
   .brand {
-    width: 57px;
+    width: auto;
+    gap: 9px;
   }
 
   .brand img {
-    height: 54px;
+    height: 38px;
+  }
+
+  .brand-text small {
+    font-size: 10px;
+  }
+
+  .brand-text strong {
+    font-size: 16px;
   }
 
   .hamb {
@@ -1759,11 +1881,11 @@ footer {
     align-items: stretch;
     gap: 5px;
 
-    background: rgba(24, 52, 38, 0.88);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    background: rgba(24, 52, 38, 0.48);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 22px;
 
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);

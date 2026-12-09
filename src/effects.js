@@ -4,14 +4,13 @@
   const aboutButton = document.getElementById("about-toggle");
   const dropdown = document.getElementById("dropdown");
   const scrollControl = document.querySelector(".scrollhint");
-  const scrollArrow = scrollControl?.querySelector("b");
 
   function updateScrollControl() {
-    if (!scrollControl || !scrollArrow) return;
+    if (!scrollControl) return;
     const isScrolled = window.scrollY > 240;
     scrollControl.href = isScrolled ? "#" : "#bagian1";
     scrollControl.setAttribute("aria-label", isScrolled ? "Kembali ke atas" : "Gulir ke bawah");
-    scrollArrow.textContent = isScrolled ? "↑" : "↓";
+    scrollControl.classList.toggle("is-up", isScrolled);
   }
 
   window.addEventListener("scroll", updateScrollControl, { passive: true });
