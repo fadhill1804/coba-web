@@ -8,11 +8,22 @@
   function updateScrollControl() {
     if (!scrollControl) return;
     const isScrolled = window.scrollY > 240;
-    scrollControl.href = isScrolled ? "#" : "#bagian1";
+    scrollControl.href = isScrolled ? "#top" : "#bagian1";
     scrollControl.setAttribute("aria-label", isScrolled ? "Kembali ke atas" : "Gulir ke bawah");
     scrollControl.classList.toggle("is-up", isScrolled);
   }
 
+  scrollControl?.addEventListener("click", (event) => {
+    event.preventDefault();
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    if (window.scrollY > 240) {
+      window.scrollTo({ top: 0, behavior });
+    } else {
+      const section = document.querySelector('[data-page="home"].active #bagian1');
+      if (section) section.scrollIntoView({ behavior });
+      else window.scrollBy({ top: window.innerHeight * 0.8, behavior });
+    }
+  });
   window.addEventListener("scroll", updateScrollControl, { passive: true });
   updateScrollControl();
 
@@ -41,8 +52,10 @@
     nav?.classList.remove("show");
     dropdown?.classList.remove("open");
 
-    if (target) {
-      requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView());
+    const anchor = target || (!location.hash.startsWith("#/") ? location.hash.slice(1) : "");
+    const destination = anchor && document.getElementById(anchor);
+    if (destination) {
+      requestAnimationFrame(() => destination.scrollIntoView());
     } else {
       window.scrollTo(0, 0);
     }
