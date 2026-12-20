@@ -2107,3 +2107,128 @@ button {
     gap: 24px;
   }
 }
+
+.header.is-scrolled {
+  isolation: isolate;
+  background: transparent;
+}
+.header.is-scrolled::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -16px 0 -18px;
+  background: linear-gradient(to bottom, rgba(17, 37, 25, 0.48), rgba(17, 37, 25, 0));
+  pointer-events: none;
+}
+.header.is-scrolled .nav {
+  background: rgba(24, 52, 38, 0.48);
+  border-color: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+}
+.header .nav > a[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.16);
+}
+.header :is(a, button):focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+@media (min-width: 801px) {
+  .header .dropdown {
+    background: #f4f5ed;
+    color: var(--ink);
+  }
+}
+.site-footer {
+  border-top: 1px solid #a8bc87;
+  background:
+    linear-gradient(105deg, rgba(17, 42, 29, 0.98), rgba(20, 45, 30, 0.91) 55%, rgba(17, 42, 29, 0.76)),
+    url("../images/wisata-panorama-pesisir.jpg") center 52% / cover;
+}
+.footer-intro p {
+  margin-top: 16px;
+}
+.footer-nav > span, .footer-connect > span {
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(220, 232, 174, 0.24);
+}
+.footer-icon {
+  background: rgba(255, 255, 255, 0.06);
+}
+.footer-address small {
+  display: block;
+  margin-bottom: 2px;
+  color: #dce8ae;
+  font-size: 11px;
+  font-weight: 600;
+}
+.footer-address {
+  gap: 14px;
+}
+.footer-nav a {
+  padding: 3px 0;
+}
+.footer-icon:focus-visible, .footer-address a:focus-visible, .footer-nav a:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.copyright {
+  color: #d4dfd1;
+}
+.simple-pot-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 40px;
+}
+.simple-pot-gallery img {
+  height: clamp(150px, 19vw, 260px);
+  border-radius: 12px;
+}
+.potential-simple .business-images {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.potential-simple .business-images img {
+  width: 100%;
+  height: clamp(220px, 27vw, 360px);
+  object-fit: cover;
+  object-position: center 38%;
+}
+.potential-simple .simple-food-label {
+  display: flex;
+  min-height: clamp(220px, 27vw, 360px);
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px;
+  background: var(--cream);
+  color: var(--green);
+}
+.simple-food-label span, .simple-food-label small {
+  font-size: 13px;
+}
+.simple-food-label strong {
+  font: 500 clamp(28px, 3vw, 42px)/1.2 "Playfair Display", Georgia, serif;
+  margin: 8px 0;
+}
+.potential-simple .cfd img {
+  border-radius: 14px;
+}
+@media (max-width: 600px) {
+  .simple-pot-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 24px;
+  }
+  .simple-pot-gallery img {
+    height: 105px;
+    border-radius: 8px;
+  }
+}
+@media (max-width: 800px) {
+  .header.is-scrolled .nav {
+    top: 76px;
+    background: rgba(24, 52, 38, 0.96);
+  }
+}

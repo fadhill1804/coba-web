@@ -4,6 +4,14 @@
   const aboutButton = document.getElementById("about-toggle");
   const dropdown = document.getElementById("dropdown");
   const scrollControl = document.querySelector(".scrollhint");
+  const header = document.querySelector(".header");
+
+  function updateHeader() {
+    const home = document.querySelector('[data-page="home"].active');
+    header?.classList.toggle("is-scrolled", window.scrollY > 40 || !home);
+  }
+
+  window.addEventListener("scroll", updateHeader, { passive: true });
 
   function updateScrollControl() {
     if (!scrollControl) return;
@@ -27,12 +35,19 @@
   window.addEventListener("scroll", updateScrollControl, { passive: true });
   updateScrollControl();
 
-  menuButton?.addEventListener("click", () => nav?.classList.toggle("show"));
-  aboutButton?.addEventListener("click", () => dropdown?.classList.toggle("open"));
+  menuButton?.addEventListener("click", () => {
+    const open = nav?.classList.toggle("show");
+    menuButton.setAttribute("aria-expanded", String(Boolean(open)));
+  });
+  aboutButton?.addEventListener("click", () => {
+    const open = dropdown?.classList.toggle("open");
+    aboutButton.setAttribute("aria-expanded", String(Boolean(open)));
+  });
 
   document.addEventListener("click", (event) => {
     if (dropdown?.classList.contains("open") && !event.target.closest(".navdrop")) {
       dropdown.classList.remove("open");
+      aboutButton?.setAttribute("aria-expanded", "false");
     }
   });
 
@@ -51,6 +66,17 @@
     pages.forEach((page) => page.classList.toggle("active", page === activePage));
     nav?.classList.remove("show");
     dropdown?.classList.remove("open");
+    menuButton?.setAttribute("aria-expanded", "false");
+    aboutButton?.setAttribute("aria-expanded", "false");
+    updateHeader();
+
+    nav?.querySelectorAll("a").forEach((link) => {
+      const active = pageName === "home"
+        ? link.getAttribute("href") === "index.html"
+        : link.getAttribute("href") === `#/${pageName}`;
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
 
     const anchor = target || (!location.hash.startsWith("#/") ? location.hash.slice(1) : "");
     const destination = anchor && document.getElementById(anchor);
@@ -62,6 +88,7 @@
   }
   window.addEventListener("hashchange", showPage);
   showPage();
+  updateHeader();
 
   const slides = [...document.querySelectorAll("[data-carousel-slide]")];
   const slideNumber = document.querySelector("[data-carousel-number]");
