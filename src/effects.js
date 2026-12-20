@@ -5,6 +5,43 @@
   const dropdown = document.getElementById("dropdown");
   const scrollControl = document.querySelector(".scrollhint");
   const header = document.querySelector(".header");
+  const heroVideo = document.querySelector(".hero-video");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const connection = navigator.connection;
+
+  function updateHeroVideo() {
+    if (!heroVideo) return;
+    const home = document.querySelector('[data-page="home"].active');
+    const limitedConnection = connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || "");
+    if (!home || reducedMotion.matches || limitedConnection || document.hidden) {
+      heroVideo.pause();
+      return;
+    }
+    const source = window.matchMedia("(max-width: 800px)").matches
+      ? heroVideo.dataset.mobileSrc
+      : heroVideo.dataset.src;
+    if (!heroVideo.getAttribute("src")) {
+      heroVideo.muted = true;
+      heroVideo.src = source;
+    }
+    heroVideo.play().catch(() => {});
+  }
+
+  function startHeroVideo() {
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(updateHeroVideo, { timeout: 1000 });
+    } else {
+      window.setTimeout(updateHeroVideo, 0);
+    }
+  }
+
+  if (heroVideo) {
+    if (document.readyState === "complete") startHeroVideo();
+    else window.addEventListener("load", startHeroVideo, { once: true });
+    document.addEventListener("visibilitychange", updateHeroVideo);
+    reducedMotion.addEventListener("change", updateHeroVideo);
+    connection?.addEventListener("change", updateHeroVideo);
+  }
 
   function updateHeader() {
     const home = document.querySelector('[data-page="home"].active');
@@ -64,6 +101,8 @@
       || pages.find((page) => page.dataset.page === "home");
 
     pages.forEach((page) => page.classList.toggle("active", page === activePage));
+    if (!activePage?.matches('[data-page="home"]')) heroVideo?.pause();
+    else if (document.readyState === "complete") startHeroVideo();
     nav?.classList.remove("show");
     dropdown?.classList.remove("open");
     menuButton?.setAttribute("aria-expanded", "false");

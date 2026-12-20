@@ -9,13 +9,14 @@
       content="Website resmi Pemerintah Desa Krambilsawit, Kecamatan Ngemplak, Boyolali"
     />
     <title>Desa Krambilsawit Boyolali</title>
-    <link rel="icon" type="image/png" href="images/Lokgo.png">
+    <link rel="icon" type="image/webp" href="images/optimized/Lokgo.webp">
+    <link rel="preload" as="image" href="images/optimized/wisata-perbukitan-desa.webp" fetchpriority="high" />
     <link rel="stylesheet" href="src/style.css" />
   </head>
   <body>
     <header class="header">
       <a href="index.html" class="brand">
-        <img src="images/Lokgo.png" alt="Desa Krambilsawit" />
+        <img decoding="async" src="images/optimized/Lokgo.webp" alt="Desa Krambilsawit" />
         <span class="brand-text">
           <small>Pemerintah Desa</small>
           <strong>Krambilsawit</strong>
@@ -73,13 +74,14 @@
         <section class="hero">
           <video
             class="hero-video"
-            src="videos/1208.mp4"
-            poster="images/wisata-perbukitan-desa.jpg"
+            data-src="videos/1208-web.mp4"
+            data-mobile-src="videos/1208-mobile.mp4"
+            poster="images/optimized/wisata-perbukitan-desa.webp"
             autoplay
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="none"
             aria-hidden="true"
           ></video>
           <div class="hero-text">
@@ -104,8 +106,10 @@
         </section>
         <section class="geo wrap" id="bagian1">
           <div class="geo-photo">
-            <img
-              src="images/geografis.jpg"
+            <img loading="lazy" decoding="async"
+              src="images/optimized/geografis.webp"
+              srcset="images/optimized/geografis-800.webp 800w, images/optimized/geografis.webp 1600w"
+              sizes="(max-width: 800px) calc(100vw - 40px), 48vw"
               alt="Pemandangan Desa Krambilsawit"
             />
             <div class="photo-label">
@@ -214,7 +218,7 @@
               </a>
             </div>
             <div class="team-feature">
-              <img src="images/10.png" alt="Aparatur Desa" />
+              <img loading="lazy" decoding="async" src="images/optimized/10.webp" alt="Aparatur Desa" />
               <div>
                 <b>Dwi Purboyono, S.H.</b>
                 <span>Kepala Desa Krambilsawit</span>
@@ -241,9 +245,9 @@
               </a>
             </div>
             <div class="carousel">
-              <img
+              <img loading="lazy" decoding="async"
                 data-carousel-slide
-                src="images/alurpengaduan.png"
+                src="images/optimized/alurpengaduan.webp"
                 alt="Layanan masyarakat"
               />
           
@@ -260,15 +264,15 @@
           </div>
           <div class="article-grid">
             <article class="article-card">
-              <a class="cardimage" href="artikel/pantai-ngluwen-pesona-pantai-tersembunyi-di-krambilsawit/index.html"><img src="images/wisata-pantai-ngluwen.jpg" alt="Pantai Ngluwen saat senja di pesisir Krambilsawit" /><span>01</span></a>
+              <a class="cardimage" href="artikel/pantai-ngluwen-pesona-pantai-tersembunyi-di-krambilsawit/index.html"><img loading="lazy" decoding="async" src="images/optimized/wisata-pantai-ngluwen.webp" alt="Pantai Ngluwen saat senja di pesisir Krambilsawit" /><span>01</span></a>
               <div class="cardbody"><small>WISATA BAHARI · PESISIR SELATAN</small><h3><a href="artikel/pantai-ngluwen-pesona-pantai-tersembunyi-di-krambilsawit/index.html">Pantai Ngluwen Krambilsawit</a></h3><p>Teluk pantai berbatu karang di balik tebing karst Saptosari yang menawarkan ketenangan laut selatan dan panorama senja.</p><a class="textlink" href="artikel/pantai-ngluwen-pesona-pantai-tersembunyi-di-krambilsawit/index.html">Jelajahi </a></div>
             </article>
             <article class="article-card">
-              <a class="cardimage" href="artikel/bukit-panorama-pesisir-selatan-krambilsawit/index.html"><img src="images/wisata-panorama-pesisir.jpg" alt="Panorama bukit dan Samudra Hindia dari ketinggian Krambilsawit" /><span>02</span></a>
+              <a class="cardimage" href="artikel/bukit-panorama-pesisir-selatan-krambilsawit/index.html"><img loading="lazy" decoding="async" src="images/optimized/wisata-panorama-pesisir.webp" alt="Panorama bukit dan Samudra Hindia dari ketinggian Krambilsawit" /><span>02</span></a>
               <div class="cardbody"><small>WISATA ALAM · PANORAMA BUKIT</small><h3><a href="artikel/bukit-panorama-pesisir-selatan-krambilsawit/index.html">Bukit Panorama Pesisir Selatan</a></h3><p>Nikmati bentangan perbukitan hijau Pegunungan Sewu yang bertemu langsung dengan Samudra Hindia dari ketinggian.</p><a class="textlink" href="artikel/bukit-panorama-pesisir-selatan-krambilsawit/index.html">Jelajahi </a></div>
             </article>
             <article class="article-card">
-              <a class="cardimage" href="artikel/agrowisata-terasering-karst-krambilsawit/index.html"><img src="images/wisata-terasering-karst.jpg" alt="Lanskap terasering batu karst dan ladang hijau di Krambilsawit" /><span>03</span></a>
+              <a class="cardimage" href="artikel/agrowisata-terasering-karst-krambilsawit/index.html"><img loading="lazy" decoding="async" src="images/optimized/wisata-terasering-karst.webp" alt="Lanskap terasering batu karst dan ladang hijau di Krambilsawit" /><span>03</span></a>
               <div class="cardbody"><small>AGROWISATA · LANSKAP KARST</small><h3><a href="artikel/agrowisata-terasering-karst-krambilsawit/index.html">Terasering Karst &amp; Pedesaan</a></h3><p>Jelajahi pola terasering batu kapur khas Krambilsawit dan kehidupan masyarakat yang menjaga alam dalam harmoni.</p><a class="textlink" href="artikel/agrowisata-terasering-karst-krambilsawit/index.html">Jelajahi</a></div>
             </article>
           </div>
@@ -295,7 +299,7 @@
               </a>
             </div>
             <figure class="potential-photo">
-              <img src="images/wisata-terasering-karst.jpg" alt="Terasering dan lahan pertanian di Krambilsawit" />
+              <img loading="lazy" decoding="async" src="images/optimized/wisata-terasering-karst.webp" alt="Terasering dan lahan pertanian di Krambilsawit" />
               <figcaption><span>01 / POTENSI LOKAL</span><strong>Alam dan karya warga</strong></figcaption>
             </figure>
           </div>
@@ -336,8 +340,8 @@
             </div>
           </div>
           <div class="about-geography">
-            <img
-              src="images/Screenshot-2025-07-23-002957.png"
+            <img loading="lazy" decoding="async"
+              src="images/optimized/Screenshot-2025-07-23-002957.webp"
               alt="Wilayah Desa Krambilsawit"
             />
             <span class="eyebrow">KECAMATAN NGEMPLAK</span>
@@ -455,7 +459,7 @@
           </div>
           <div class="team-chart">
             <article class="team-leader">
-              <img src="images/10.png" alt="Dwi Purboyono, S.H., Kepala Desa Krambilsawit" />
+              <img loading="lazy" decoding="async" src="images/optimized/10.webp" alt="Dwi Purboyono, S.H., Kepala Desa Krambilsawit" />
               <div class="team-leader-info">
                 <span class="team-level">PIMPINAN DESA</span>
                 <small>KEPALA DESA</small>
@@ -465,39 +469,39 @@
             <div class="team-connector" aria-hidden="true"><span></span></div>
             <div class="team-row team-members">
               <article class="team-card">
-                <img class="team-avatar-photo" src="images/Screenshot-2025-08-21-165342.png" alt="Foto Novi Astuti" />
+                <img loading="lazy" decoding="async" class="team-avatar-photo" src="images/optimized/Screenshot-2025-08-21-165342.webp" alt="Foto Novi Astuti" />
                 <div class="team-card-info"><h3>Novi Astuti</h3><small>SEKRETARIS DESA</small><span class="team-card-rule" aria-hidden="true"></span></div>
               </article>
               <article class="team-card">
-                <img class="team-avatar-photo" src="images/FSS01836.png" alt="Foto Fitri Nurcahyani" />
+                <img loading="lazy" decoding="async" class="team-avatar-photo" src="images/optimized/FSS01836.webp" alt="Foto Fitri Nurcahyani" />
                 <div class="team-card-info"><h3>Fitri Nurcahyani</h3><small>STAF ADMINISTRASI</small><span class="team-card-rule" aria-hidden="true"></span></div>
               </article>
               <article class="team-card">
-                <img class="team-avatar-photo" src="images/FSS01846.png" alt="Foto Fitriatsani Nur S." />
+                <img loading="lazy" decoding="async" class="team-avatar-photo" src="images/optimized/FSS01846.webp" alt="Foto Fitriatsani Nur S." />
                 <div class="team-card-info"><h3>Fitriatsani Nur S.</h3><small>STAF ADMINISTRASI</small><span class="team-card-rule" aria-hidden="true"></span></div>
               </article>
               <article class="team-card">
-                <img class="team-avatar-photo" src="images/FSS01836.png" alt="Foto Lilia Nur Hidayah, S.Sos." />
+                <img loading="lazy" decoding="async" class="team-avatar-photo" src="images/optimized/FSS01836.webp" alt="Foto Lilia Nur Hidayah, S.Sos." />
                 <div class="team-card-info"><h3>Lilia Nur Hidayah, S.Sos.</h3><small>KAUR UMUM &amp; PERENCANAAN</small><span class="team-card-rule" aria-hidden="true"></span></div>
               </article>
               <article class="team-card">
-                <img class="team-avatar-photo" src="images/FSS01846.png" alt="Foto Prahita M. S." />
+                <img loading="lazy" decoding="async" class="team-avatar-photo" src="images/optimized/FSS01846.webp" alt="Foto Prahita M. S." />
                 <div class="team-card-info"><h3>Prahita M. S.</h3><small>KAUR KEUANGAN</small><span class="team-card-rule" aria-hidden="true"></span></div>
               </article>
               <article class="team-card">
-                <img class="team-avatar-photo" src="images/FSS01855.png" alt="Foto Subandi" />
+                <img loading="lazy" decoding="async" class="team-avatar-photo" src="images/optimized/FSS01855.webp" alt="Foto Subandi" />
                 <div class="team-card-info"><h3>Subandi</h3><small>KASI PEMERINTAHAN</small><span class="team-card-rule" aria-hidden="true"></span></div>
               </article>
               <article class="team-card">
-                <img class="team-avatar-photo" src="images/Screenshot-2025-08-21-165342.png" alt="Foto Agung Widodo" />
+                <img loading="lazy" decoding="async" class="team-avatar-photo" src="images/optimized/Screenshot-2025-08-21-165342.webp" alt="Foto Agung Widodo" />
                 <div class="team-card-info"><h3>Agung Widodo</h3><small>KEPALA DUSUN I</small><span class="team-card-rule" aria-hidden="true"></span></div>
               </article>
               <article class="team-card">
-                <img class="team-avatar-photo" src="images/FSS01836.png" alt="Foto Hananti, S.Kom." />
+                <img loading="lazy" decoding="async" class="team-avatar-photo" src="images/optimized/FSS01836.webp" alt="Foto Hananti, S.Kom." />
                 <div class="team-card-info"><h3>Hananti, S.Kom.</h3><small>KEPALA DUSUN III</small><span class="team-card-rule" aria-hidden="true"></span></div>
               </article>
               <article class="team-card">
-                <img class="team-avatar-photo" src="images/FSS01846.png" alt="Foto Widodo Sujati" />
+                <img loading="lazy" decoding="async" class="team-avatar-photo" src="images/optimized/FSS01846.webp" alt="Foto Widodo Sujati" />
                 <div class="team-card-info"><h3>Widodo Sujati</h3><small>KEPALA DUSUN IV</small><span class="team-card-rule" aria-hidden="true"></span></div>
               </article>
             </div>
@@ -515,13 +519,13 @@
           </p>
         </section>
         <section class="simple-pot-gallery wrap" aria-label="Foto potensi desa">
-          <img src="images/wisata-perbukitan-desa.jpg" alt="Pemandangan perbukitan desa" />
-          <img src="images/Screenshot-2025-08-21-165737.png" alt="Kegiatan warga di bengkel" />
-          <img src="images/FSS01855.png" alt="Produk susu kambing" />
+          <img loading="lazy" decoding="async" src="images/optimized/wisata-perbukitan-desa.webp" alt="Pemandangan perbukitan desa" />
+          <img loading="lazy" decoding="async" src="images/optimized/Screenshot-2025-08-21-165737.webp" alt="Kegiatan warga di bengkel" />
+          <img loading="lazy" decoding="async" src="images/optimized/FSS01855.webp" alt="Produk susu kambing" />
         </section>
         <section class="business wrap">
           <div class="business-row">
-            <div class="business-images"><img src="images/10.png" alt="Kegiatan berkuda" loading="lazy" /></div>
+            <div class="business-images"><img src="images/optimized/10.webp" alt="Kegiatan berkuda" loading="lazy" /></div>
             <div>
               <span class="eyebrow">POTENSI LOKAL</span>
               <h2>Laksman Horsepark</h2>
@@ -536,7 +540,7 @@
             </div>
           </div>
           <div class="business-row">
-            <div class="business-images"><img src="images/FSS01846.png" alt="Kambing di peternakan" loading="lazy" /></div>
+            <div class="business-images"><img src="images/optimized/FSS01846.webp" alt="Kambing di peternakan" loading="lazy" /></div>
             <div>
               <span class="eyebrow">POTENSI LOKAL</span>
               <h2>Peternakan Kandang Kambing</h2>
@@ -549,7 +553,7 @@
             </div>
           </div>
           <div class="business-row">
-            <div class="business-images"><img src="images/Screenshot-2025-08-21-165342.png" alt="Kegiatan perajin lokal" loading="lazy" /></div>
+            <div class="business-images"><img src="images/optimized/Screenshot-2025-08-21-165342.webp" alt="Kegiatan perajin lokal" loading="lazy" /></div>
             <div>
               <span class="eyebrow">POTENSI LOKAL</span>
               <h2>Krambilsawit Archery</h2>
@@ -584,7 +588,7 @@
               hidup sehat. Setiap Minggu pagi, jalan utama di tengah persawahan
               menjadi area pejalan kaki dan pesepeda.
             </p>
-            <img src="images/Screenshot-2025-07-23-002957.png" alt="Jalan di tengah persawahan Krambilsawit" loading="lazy" />
+            <img src="images/optimized/Screenshot-2025-07-23-002957.webp" alt="Jalan di tengah persawahan Krambilsawit" loading="lazy" />
           </div>
         </section>
       </section>
@@ -599,7 +603,7 @@
         <div class="foot">
           <div class="footer-intro">
             <div class="footer-identity">
-              <img src="./images/Lokgo.png" alt="Logo Kalurahan Krambilsawit" width="48" height="61" />
+              <img loading="lazy" decoding="async" src="./images/optimized/Lokgo.webp" alt="Logo Kalurahan Krambilsawit" width="48" height="61" />
               <div>
                 <span class="footer-kicker">PEMERINTAH KALURAHAN</span>
                 <h2>Krambilsawit <i>Kreatif Inovatif</i></h2>

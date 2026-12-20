@@ -990,7 +990,7 @@ button {
   padding: 76px 36px 24px;
   background:
     linear-gradient(105deg, rgba(17, 42, 29, 0.97), rgba(20, 45, 30, 0.84) 55%, rgba(17, 42, 29, 0.64)),
-    url("../images/wisata-panorama-pesisir.jpg") center 52% / cover;
+    url("../images/optimized/wisata-panorama-pesisir.webp") center 52% / cover;
 }
 .footer-content {
   width: min(1160px, 100%);
@@ -2143,7 +2143,7 @@ button {
   border-top: 1px solid #a8bc87;
   background:
     linear-gradient(105deg, rgba(17, 42, 29, 0.98), rgba(20, 45, 30, 0.91) 55%, rgba(17, 42, 29, 0.76)),
-    url("../images/wisata-panorama-pesisir.jpg") center 52% / cover;
+    url("../images/optimized/wisata-panorama-pesisir.webp") center 52% / cover;
 }
 .footer-intro p {
   margin-top: 16px;
