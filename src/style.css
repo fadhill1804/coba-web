@@ -2480,3 +2480,20 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+.service-hours {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 24px;
+  padding: 14px 18px;
+  border-left: 3px solid #789264;
+  background: #e4eadd;
+  color: var(--green);
+}
+.service-hours span, .footer-service-hours small {
+  font-size: 13px;
+}
+.footer-service-hours {
+  margin: 0;
+}
