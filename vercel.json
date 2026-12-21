@@ -21,33 +21,13 @@
   ],
   "redirects": [
     {
-      "source": "/artikel/bukit-panorama-pesisir-selatan-krambilsawit",
-      "destination": "/artikel/pantai-mbirit-krambilsawit/index.html",
+      "source": "/artikel",
+      "destination": "https://pariwisata.krambilsawit.my.id",
       "permanent": true
     },
     {
-      "source": "/artikel/bukit-panorama-pesisir-selatan-krambilsawit/",
-      "destination": "/artikel/pantai-mbirit-krambilsawit/index.html",
-      "permanent": true
-    },
-    {
-      "source": "/artikel/bukit-panorama-pesisir-selatan-krambilsawit/index.html",
-      "destination": "/artikel/pantai-mbirit-krambilsawit/index.html",
-      "permanent": true
-    },
-    {
-      "source": "/artikel/agrowisata-terasering-karst-krambilsawit",
-      "destination": "/artikel/bukit-butuh-krambilsawit/index.html",
-      "permanent": true
-    },
-    {
-      "source": "/artikel/agrowisata-terasering-karst-krambilsawit/",
-      "destination": "/artikel/bukit-butuh-krambilsawit/index.html",
-      "permanent": true
-    },
-    {
-      "source": "/artikel/agrowisata-terasering-karst-krambilsawit/index.html",
-      "destination": "/artikel/bukit-butuh-krambilsawit/index.html",
+      "source": "/artikel/:path*",
+      "destination": "https://pariwisata.krambilsawit.my.id",
       "permanent": true
     }
   ]
