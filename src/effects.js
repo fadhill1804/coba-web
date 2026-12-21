@@ -198,3 +198,41 @@ if (statsSection) {
 
   observer.observe(statsSection);
 }
+
+
+const tourismSlider = document.getElementById("tourism-slider");
+if (tourismSlider) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let visible = false;
+  let hovered = false;
+  let focused = false;
+  let paused = reducedMotion.matches;
+  reducedMotion.addEventListener("change", event => { paused = event.matches; });
+  const moveSlider = (direction) => {
+    const max = tourismSlider.scrollWidth - tourismSlider.clientWidth;
+    if (max <= 1) return;
+    const start = tourismSlider.getBoundingClientRect().left;
+    const positions = [...tourismSlider.querySelectorAll(".article-card")]
+      .map(card => Math.min(max, Math.max(0, card.getBoundingClientRect().left - start + tourismSlider.scrollLeft)))
+      .filter((position, index, all) => index === 0 || position - all[index - 1] > 1);
+    const current = tourismSlider.scrollLeft;
+    const destination = direction > 0
+      ? positions.find(position => position > current + 2) ?? 0
+      : positions.slice().reverse().find(position => position < current - 2) ?? max;
+    tourismSlider.scrollTo({ left: destination, behavior: reducedMotion.matches ? "instant" : "smooth" });
+  };
+  const region = tourismSlider.parentElement;
+  region.addEventListener("mouseenter", () => { hovered = true; });
+  region.addEventListener("mouseleave", () => { hovered = false; });
+  region.addEventListener("focusin", () => { focused = true; });
+  region.addEventListener("focusout", event => {
+    if (!region.contains(event.relatedTarget)) focused = false;
+  });
+  const visibility = new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+  }, { threshold: 0.15 });
+  visibility.observe(tourismSlider);
+  window.setInterval(() => {
+    if (visible && !paused && !hovered && !focused && !document.hidden) moveSlider(1);
+  }, 5000);
+}

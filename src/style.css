@@ -2497,3 +2497,77 @@ button {
 .footer-service-hours {
   margin: 0;
 }
+
+.stats {
+  position: relative;
+  isolation: isolate;
+  clip-path: inset(0);
+  color: #fff;
+  background: #294535;
+  padding: clamp(72px, 9vw, 130px) 0;
+}
+.stats::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(110deg, rgba(17, 39, 27, 0.83), rgba(22, 43, 30, 0.68)),
+    url("../images/pantaingluwen.JPG") center center / cover no-repeat;
+  pointer-events: none;
+}
+.stats .eyebrow {
+  color: #dbe8b3;
+}
+.stats h2, .stats h2 i {
+  color: #fff;
+}
+.stats .stat-grid {
+  border: 0;
+  gap: clamp(12px, 2vw, 24px);
+}
+.stats .stat {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(20, 42, 29, 0.44);
+  border-radius: 18px;
+  transform: none;
+}
+.stats .stat span, .stats .stat strong {
+  color: #fff;
+}
+.stats .stat small, .stats .stat label {
+  color: #dce5d8;
+}
+@media (max-width: 650px) {
+  .stats .stat-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+  }
+}
+
+.tourism-slider {
+  display: flex;
+  gap: 25px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.tourism-slider::-webkit-scrollbar {
+  display: none;
+}
+.tourism-slider .article-card {
+  flex: 0 0 calc((100% - 50px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+@media (max-width: 900px) {
+  .tourism-slider .article-card {
+    flex-basis: calc((100% - 25px) / 2);
+  }
+}
+@media (max-width: 600px) {
+  .tourism-slider .article-card {
+    flex-basis: 100%;
+  }
+}
