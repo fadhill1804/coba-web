@@ -2500,21 +2500,16 @@ button {
 
 .stats {
   position: relative;
-  isolation: isolate;
-  clip-path: inset(0);
   color: #fff;
-  background: #294535;
+  background-color: #294535;
+  background-image:
+    linear-gradient(110deg, rgba(17, 39, 27, 0.70), rgba(22, 43, 30, 0.54)),
+    url("../images/optimized/wisata-perbukitan-desa.webp");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   padding: clamp(72px, 9vw, 130px) 0;
-}
-.stats::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(110deg, rgba(17, 39, 27, 0.83), rgba(22, 43, 30, 0.68)),
-    url("../images/pantaingluwen.JPG") center center / cover no-repeat;
-  pointer-events: none;
 }
 .stats .eyebrow {
   color: #dbe8b3;
