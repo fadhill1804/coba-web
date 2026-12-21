@@ -2348,39 +2348,78 @@ button {
 }
 .potential-home-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 3vw, 36px);
+  grid-template-columns: 1fr;
+  gap: 24px;
 }
 .potential-home-card {
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  align-items: stretch;
   overflow: hidden;
   border: 1px solid #dce1d5;
   border-radius: 20px;
   background: #fafaf5;
+  box-shadow: 0 8px 24px rgba(35, 58, 39, 0.06);
 }
 .potential-home-card img {
   width: 100%;
-  height: clamp(180px, 22vw, 310px);
+  height: 100%;
+  min-height: clamp(220px, 24vw, 320px);
   object-fit: cover;
 }
 .potential-home-card > div {
-  padding: clamp(20px, 3vw, 34px);
+  align-self: center;
+  padding: clamp(24px, 4vw, 56px);
 }
 .potential-home-card h3 {
   color: var(--green);
-  font: 500 clamp(26px, 3vw, 40px)/1.2 "Playfair Display", Georgia, serif;
-  margin: 8px 0;
+  font: 500 clamp(30px, 3.4vw, 46px)/1.2 "Playfair Display", Georgia, serif;
+  margin: 10px 0 14px;
 }
 .potential-home-card p {
   margin: 0;
   line-height: 1.75;
+}
+.potential-home-card:nth-child(even) {
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  background: #244735;
+  border-color: #244735;
+  color: #e9eddf;
+}
+.potential-home-card:nth-child(even) img {
+  grid-column: 2;
+  grid-row: 1;
+}
+.potential-home-card:nth-child(even) > div {
+  grid-column: 1;
+  grid-row: 1;
+}
+.potential-home-card:nth-child(even) h3 {
+  color: #f5f3e7;
+}
+.potential-home-card:nth-child(even) .eyebrow {
+  color: #d2dfa8;
 }
 @media (max-width: 700px) {
   .potential-home .potential-home-head {
     align-items: start;
     flex-direction: column;
   }
-  .potential-home-cards {
+  .potential-home-card, .potential-home-card:nth-child(even) {
     grid-template-columns: 1fr;
+  }
+  .potential-home-card img,
+  .potential-home-card:nth-child(even) img {
+    grid-column: 1;
+    grid-row: 1;
+    height: 200px;
+    min-height: 0;
+  }
+  .potential-home-card > div,
+  .potential-home-card:nth-child(even) > div {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 22px;
   }
 }
 
@@ -2593,5 +2632,36 @@ button {
   .stats-parallax-ready .stats-inner {
     position: relative;
     z-index: 1;
+  }
+}
+
+.potential-home-card {
+  transition: box-shadow 220ms ease, border-color 220ms ease;
+}
+.potential-home-card:hover {
+  box-shadow: 0 14px 34px rgba(35, 58, 39, 0.13);
+  border-color: #b8c8ad;
+}
+.potential-home-card .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.potential-home-card .eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: #82976e;
+}
+.potential-home-card:nth-child(even) .eyebrow::before {
+  background: #d2dfa8;
+}
+.potential-home-card p {
+  max-width: 48ch;
+}
+@media (prefers-reduced-motion: reduce) {
+  .potential-home-card {
+    transition: none;
   }
 }
