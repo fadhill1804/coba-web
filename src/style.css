@@ -2504,7 +2504,7 @@ button {
   background-color: #294535;
   background-image:
     linear-gradient(110deg, rgba(17, 39, 27, 0.70), rgba(22, 43, 30, 0.54)),
-    url("../images/optimized/wisata-perbukitan-desa.webp");
+    url("../images/optimized/statistik-krambilsawit-2560.webp");
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -2564,5 +2564,34 @@ button {
 @media (max-width: 600px) {
   .tourism-slider .article-card {
     flex-basis: 100%;
+  }
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  .stats {
+    overflow: hidden;
+    isolation: isolate;
+    background-attachment: scroll;
+  }
+  .stats.stats-parallax-ready {
+    background-image: none;
+  }
+  .stats-parallax-ready::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--stats-viewport-height, 100vh);
+    transform: translate3d(0, var(--stats-background-offset, 0px), 0);
+    background:
+      linear-gradient(110deg, rgba(17, 39, 27, 0.70), rgba(22, 43, 30, 0.54)),
+      url("../images/optimized/statistik-krambilsawit-2560.webp") center / cover no-repeat;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .stats-parallax-ready .stats-inner {
+    position: relative;
+    z-index: 1;
   }
 }

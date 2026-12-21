@@ -236,3 +236,38 @@ if (tourismSlider) {
     if (visible && !paused && !hovered && !focused && !document.hidden) moveSlider(1);
   }, 5000);
 }
+
+
+if (statsSection && "IntersectionObserver" in window) {
+  const mobileBackground = window.matchMedia("(max-width: 900px), (pointer: coarse)");
+  let backgroundVisible = false;
+  let backgroundFrame = 0;
+
+  const positionStatsBackground = () => {
+    backgroundFrame = 0;
+    if (!mobileBackground.matches) return;
+    const bounds = statsSection.getBoundingClientRect();
+    statsSection.style.setProperty("--stats-viewport-height", window.innerHeight + "px");
+    statsSection.style.setProperty("--stats-background-offset", -bounds.top + "px");
+  };
+  const scheduleStatsBackground = () => {
+    if (mobileBackground.matches && backgroundVisible && !backgroundFrame) {
+      backgroundFrame = requestAnimationFrame(positionStatsBackground);
+    }
+  };
+  const updateBackgroundMode = () => {
+    statsSection.classList.toggle("stats-parallax-ready", mobileBackground.matches);
+    if (mobileBackground.matches) positionStatsBackground();
+  };
+  const backgroundObserver = new IntersectionObserver(entries => {
+    backgroundVisible = entries[0].isIntersecting;
+    if (backgroundVisible) scheduleStatsBackground();
+  }, { rootMargin: "100px" });
+  backgroundObserver.observe(statsSection);
+  window.addEventListener("scroll", scheduleStatsBackground, { passive: true });
+  window.addEventListener("resize", () => {
+    if (mobileBackground.matches) positionStatsBackground();
+  }, { passive: true });
+  mobileBackground.addEventListener("change", updateBackgroundMode);
+  updateBackgroundMode();
+}
